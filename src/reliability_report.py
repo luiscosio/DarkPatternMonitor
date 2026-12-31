@@ -78,6 +78,7 @@ def calculate_agreement_rate(
         "category_agreement": category_agreement,
         "high_confidence_disagreements": len(high_conf_disagreements),
         "sample_disagreements": disagreements[:10],
+        "all_disagreements": disagreements,
     }
 
 
@@ -200,8 +201,8 @@ def generate_reliability_report(
     # Calculate agreement
     agreement = calculate_agreement_rate(judge_labels, classifier_predictions)
 
-    # Analyze failure modes
-    failure_modes = analyze_failure_modes(agreement.get("sample_disagreements", []))
+    # Analyze failure modes over every disagreement, not only the 10-item sample
+    failure_modes = analyze_failure_modes(agreement.pop("all_disagreements", []))
 
     # Self-consistency if available
     self_consistency = {}
